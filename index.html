@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blyss | Smart Recommendations</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="top">
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="48" height="48">
+            <rect width="48" height="48" rx="14" fill="url(#blyss-grad)"/>
+            <path d="M14 16 Q14 12 18 12 H26 Q32 12 32 18 Q32 22 28 23 Q34 24 34 30 Q34 36 28 36 H18 Q14 36 14 32 Z" fill="white" opacity="0.95"/>
+            <path d="M20 12 L28 36" stroke="#ff7a59" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+            <defs>
+              <linearGradient id="blyss-grad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff7a59"/>
+                <stop offset="100%" stop-color="#19c6c1"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h1>Blyss</h1>
+        </div>
+      </div>
+
+      <form id="search-form" class="searchbar" role="search">
+        <label class="search-input-wrap" for="search-input">
+          <span class="search-icon" aria-hidden="true">Search</span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search products, brands, colors…"
+            autocomplete="off"
+            aria-autocomplete="list"
+            aria-controls="search-suggestions"
+          />
+        </label>
+        <button id="search-button" class="search-submit" type="submit">Search</button>
+        <ul id="search-suggestions" class="search-suggestions" role="listbox" hidden></ul>
+      </form>
+
+      <div class="header-actions">
+        <div class="account-wrap">
+          <a href="signup.html" class="ghost-button compact signup-link" type="button">Sign Up</a>
+          <button id="login-button" class="ghost-button compact" type="button">Sign In</button>
+          <div id="account-dropdown" class="account-dropdown" hidden>
+            <button class="account-menu-item" type="button" id="account-orders">My Orders</button>
+            <button class="account-menu-item" type="button" id="account-wishlist">Wishlist</button>
+            <button class="account-menu-item" type="button" id="account-signout">Sign Out</button>
+          </div>
+        </div>
+        <button id="cart-button" class="cart-icon-button" type="button" aria-label="Open cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span id="cart-count" class="cart-badge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <button id="hamburger" class="hamburger-button" type="button" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="quick-nav" id="quick-nav" aria-label="Section navigation">
+      <a href="#collections-section" class="nav-link" data-section="collections-section">Collections</a>
+      <a href="#recommendations-section" class="nav-link" data-section="recommendations-section">Recommendations</a>
+      <a href="#catalog-section" class="nav-link" data-section="catalog-section">Catalog</a>
+    </nav>
+
+    <div class="mood-bar-wrap" id="mood-bar-wrap">
+      <span class="mood-bar-label" aria-hidden="true">How are you feeling today?</span>
+      <div class="mood-chips-scroll" role="group" aria-label="Mood selector">
+        <div class="mood-chips" id="mood-chips"></div>
+        <div class="mood-scroll-fade" aria-hidden="true"></div>
+      </div>
+      <div id="mood-notice" class="mood-notice" hidden></div>
+    </div>
+    <div id="mood-live" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+    <div id="size-finder-bar" class="size-finder-bar">
+      <span id="size-finder-bar-text">📏 Find your size in every product — Takes 10 seconds.</span>
+      <button id="size-finder-bar-btn" class="size-finder-bar-btn" type="button">Find My Size →</button>
+    </div>
+    <div id="size-finder-confirmed" class="size-finder-confirmed" hidden>
+      <span>✓ Size profile saved — Showing your size on all products.</span>
+      <button id="size-finder-edit-btn" class="size-finder-edit-link" type="button">Edit</button>
+    </div>
+
+    <div id="size-live" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+    <main class="layout">
+      <aside class="filters-panel" id="filters-panel">
+        <button class="filters-toggle-btn" id="filters-toggle" type="button" aria-expanded="false" aria-controls="filters-panel">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+          Filters &amp; Sort
+        </button>
+        <div class="panel-card sticky">
+          <div class="panel-heading">
+            <div class="panel-heading-top">
+              <p class="eyebrow">Filters</p>
+              <button id="reset-filters" class="reset-btn" type="button">Reset all</button>
+            </div>
+            <h2>Refine Results</h2>
+          </div>
+
+          <section class="filter-group">
+            <div class="filter-title-row">
+              <h3>Audience</h3>
+            </div>
+            <div id="gender-filters" class="chip-group gender-grid"></div>
+          </section>
+
+          <section class="filter-group">
+            <div class="filter-title-row">
+              <h3>Category</h3>
+            </div>
+            <div id="category-filters" class="stacked-options"></div>
+          </section>
+
+          <section class="filter-group">
+            <div class="filter-title-row">
+              <h3>Usage</h3>
+            </div>
+            <div id="usage-filters" class="stacked-options"></div>
+          </section>
+
+          <section class="filter-group">
+            <div class="filter-title-row">
+              <h3>Color</h3>
+            </div>
+            <div id="color-filters" class="chip-group color-chips"></div>
+          </section>
+
+          <section class="filter-group">
+            <div class="filter-title-row">
+              <h3>Price</h3>
+              <span id="price-value" class="muted-label"></span>
+            </div>
+            <div class="price-slider-wrap">
+              <div class="price-track" id="price-track">
+                <div class="price-fill" id="price-fill"></div>
+              </div>
+              <input id="price-min" type="range" min="1000" max="5000" step="100" class="price-thumb" />
+              <input id="price-range" type="range" min="1000" max="5000" step="100" class="price-thumb" />
+            </div>
+          </section>
+
+          <section class="filter-group">
+            <div class="filter-title-row">
+              <h3>Sort</h3>
+            </div>
+            <select id="sort-select" class="select-field">
+              <option value="recommended">Recommended</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="newest">Newest</option>
+            </select>
+          </section>
+        </div>
+      </aside>
+
+      <section class="content-panel">
+        <section class="hero-card">
+          <div class="hero-copy">
+            <p class="eyebrow hero-eyebrow">Curated For You</p>
+            <h2 id="hero-title">Find products that match your style faster.</h2>
+            <p id="hero-description">
+              Local recommendations powered by your catalog metadata, image assets, search intent, and browsing activity.
+            </p>
+            <div id="hero-chips" class="chip-group"></div>
+            <div class="hero-actions">
+              <a class="primary-button hero-link" href="#catalog-section">Shop Products</a>
+              <button id="hero-cart-cta" class="hero-cart-btn" type="button">View Cart</button>
+            </div>
+            <div class="hero-metrics">
+              <article>
+                <strong id="hero-product-count" class="stat-num">0</strong>
+                <span>Products</span>
+              </article>
+              <article>
+                <strong id="hero-recommendation-count" class="stat-num">0</strong>
+                <span>AI Picks</span>
+              </article>
+              <article>
+                <strong id="hero-cart-items" class="stat-num">0</strong>
+                <span>In Cart</span>
+              </article>
+            </div>
+          </div>
+          <div class="hero-visual" id="hero-visual"></div>
+        </section>
+
+        <section id="collections-section" class="section-block">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Collections</p>
+              <h2>Shop By Category</h2>
+            </div>
+            <p class="section-copy"></p>
+          </div>
+          <div id="collection-grid" class="collection-grid"></div>
+        </section>
+
+        <section id="recommendations-section" class="section-block">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Personalized</p>
+              <h2>Just For You</h2>
+            </div>
+            <p class="section-copy"></p>
+          </div>
+          <div id="recommendation-insight" class="recommendation-insight"></div>
+          <div id="recommendations-grid" class="recommendation-grid"></div>
+        </section>
+
+        <section id="catalog-section" class="section-block">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Catalog</p>
+              <h2>Shop All Products</h2>
+            </div>
+            <p id="results-summary" class="section-copy"></p>
+          </div>
+          <div id="active-filters" class="active-filters"></div>
+          <div id="loading-indicator" class="loading-indicator" hidden>Refreshing products...</div>
+          <div id="results-grid" class="product-grid"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-header">
+      <div>
+        <p class="eyebrow">Your Cart</p>
+        <h2>Your Cart</h2>
+      </div>
+      <div id="cart-header-actions"></div>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-totals">
+        <span>Total</span>
+        <strong id="cart-total">Rs 0</strong>
+      </div>
+      <button id="checkout-button" class="primary-button btn-disabled" type="button" disabled>Proceed to Checkout</button>
+      <button id="continue-shopping" class="ghost-button" type="button">Continue Shopping</button>
+      <p class="micro-copy">Secure checkout powered by Razorpay.</p>
+      <p class="micro-copy" style="margin-top:0">Free shipping on all orders.</p>
+    </div>
+  </aside>
+
+  <div id="overlay" class="overlay" hidden></div>
+
+  <!-- Smart Size Finder Popup -->
+  <div id="size-finder-overlay" class="sf-overlay" hidden aria-hidden="true"></div>
+  <div id="size-finder-popup" class="sf-popup" role="dialog" aria-modal="true" aria-label="Smart Size Finder" hidden>
+    <button id="sf-close" class="sf-close" type="button" aria-label="Close size finder">&times;</button>
+    <div class="sf-header">
+      <span class="sf-eyebrow">SMART SIZE FINDER</span>
+      <h2 class="sf-title">Let's find your perfect fit.</h2>
+      <p class="sf-subtitle">3 quick questions. No account needed.</p>
+    </div>
+    <div class="sf-progress" aria-label="Step 1 of 3" id="sf-progress">
+      <span class="sf-dot sf-dot--active" data-step="1"></span>
+      <span class="sf-dot" data-step="2"></span>
+      <span class="sf-dot" data-step="3"></span>
+    </div>
+    <div id="sf-resume-note" class="sf-resume-note" hidden>Continue where you left off.</div>
+    <div id="sf-steps" class="sf-steps">
+      <!-- Step 1: Height -->
+      <div class="sf-step" id="sf-step-1" role="group" aria-labelledby="sf-q1-label">
+        <p class="sf-question" id="sf-q1-label">What is your height?</p>
+        <div class="sf-pills" role="radiogroup" aria-labelledby="sf-q1-label">
+          <button class="sf-pill" role="radio" aria-checked="false" data-q="height" data-val="under158" data-ft="below52" type="button">
+            <span class="sf-pill-ft">Below 5'2"</span><span class="sf-pill-cm">Under 158 cm</span>
+          </button>
+          <button class="sf-pill" role="radio" aria-checked="false" data-q="height" data-val="158-165" data-ft="52-55" type="button">
+            <span class="sf-pill-ft">5'2" – 5'5"</span><span class="sf-pill-cm">158–165 cm</span>
+          </button>
+          <button class="sf-pill" role="radio" aria-checked="false" data-q="height" data-val="166-175" data-ft="56-59" type="button">
+            <span class="sf-pill-ft">5'6" – 5'9"</span><span class="sf-pill-cm">166–175 cm</span>
+          </button>
+          <button class="sf-pill" role="radio" aria-checked="false" data-q="height" data-val="176-185" data-ft="510-61" type="button">
+            <span class="sf-pill-ft">5'10" – 6'1"</span><span class="sf-pill-cm">176–185 cm</span>
+          </button>
+          <button class="sf-pill" role="radio" aria-checked="false" data-q="height" data-val="over185" data-ft="over61" type="button">
+            <span class="sf-pill-ft">Above 6'1"</span><span class="sf-pill-cm">Over 185 cm</span>
+          </button>
+        </div>
+        <button class="sf-unit-toggle" id="sf-height-unit" type="button">Switch to cm</button>
+        <div class="sf-nav">
+          <span></span>
+          <button class="sf-next primary-button" id="sf-next-1" type="button" disabled>Next →</button>
+        </div>
+      </div>
+      <!-- Step 2: Weight -->
+      <div class="sf-step" id="sf-step-2" role="group" aria-labelledby="sf-q2-label" hidden>
+        <p class="sf-question" id="sf-q2-label">What is your approximate weight?</p>
+        <div class="sf-pills" role="radiogroup" aria-labelledby="sf-q2-label">
+          <button class="sf-pill" role="radio" aria-checked="false" data-q="weight" data-val="under50" data-lbs="under110" type="button">
+            <span class="sf-pill-kg">Below 50 kg</span><span class="sf-pill-lbs">Under 110 lbs</span>
+          </button>
+          <button class="sf-pill" role="radio" aria-checked="false" data-q="weight" data-val="50-65" data-lbs="110-143" type="button">
+            <span class="sf-pill-kg">50 – 65 kg</span><span class="sf-pill-lbs">110–143 lbs</span>
+          </button>
+          <button class="sf-pill" role="radio" aria-checked="false" data-q="weight" data-val="65-80" data-lbs="143-176" type="button">
+            <span class="sf-pill-kg">65 – 80 kg</span><span class="sf-pill-lbs">143–176 lbs</span>
+          </button>
+          <button class="sf-pill" role="radio" aria-checked="false" data-q="weight" data-val="80-95" data-lbs="176-209" type="button">
+            <span class="sf-pill-kg">80 – 95 kg</span><span class="sf-pill-lbs">176–209 lbs</span>
+          </button>
+          <button class="sf-pill" role="radio" aria-checked="false" data-q="weight" data-val="over95" data-lbs="over209" type="button">
+            <span class="sf-pill-kg">Above 95 kg</span><span class="sf-pill-lbs">Over 209 lbs</span>
+          </button>
+        </div>
+        <button class="sf-unit-toggle" id="sf-weight-unit" type="button">Switch to lbs</button>
+        <div class="sf-nav">
+          <button class="sf-back" id="sf-back-2" type="button">← Back</button>
+          <button class="sf-next primary-button" id="sf-next-2" type="button" disabled>Next →</button>
+        </div>
+      </div>
+      <!-- Step 3: Fit Preference -->
+      <div class="sf-step" id="sf-step-3" role="group" aria-labelledby="sf-q3-label" hidden>
+        <p class="sf-question" id="sf-q3-label">How do you like your clothes to fit?</p>
+        <div class="sf-fit-cards" role="radiogroup" aria-labelledby="sf-q3-label">
+          <button class="sf-fit-card" role="radio" aria-checked="false" data-q="fit" data-val="slim" type="button">
+            <span class="sf-fit-icon">&#x1F455;</span>
+            <div class="sf-fit-info">
+              <strong>Slim / Fitted</strong>
+              <span>Close to the body. Clean, tailored look.</span>
+            </div>
+            <span class="sf-fit-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="sf-fit-card" role="radio" aria-checked="false" data-q="fit" data-val="regular" type="button">
+            <span class="sf-fit-icon">&#x1F9E5;</span>
+            <div class="sf-fit-info">
+              <strong>Regular / True to Size</strong>
+              <span>Comfortable and relaxed. Not too tight, not too loose.</span>
+            </div>
+            <span class="sf-fit-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="sf-fit-card" role="radio" aria-checked="false" data-q="fit" data-val="oversized" type="button">
+            <span class="sf-fit-icon">&#x1F6B6;</span>
+            <div class="sf-fit-info">
+              <strong>Oversized / Relaxed</strong>
+              <span>Loose and roomy. Laid-back, streetwear-friendly fit.</span>
+            </div>
+            <span class="sf-fit-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+        <div class="sf-nav">
+          <button class="sf-back" id="sf-back-3" type="button">← Back</button>
+          <button class="sf-next primary-button" id="sf-submit" type="button" disabled aria-label="Submit size preferences and calculate my size">Find My Size ✓</button>
+        </div>
+      </div>
+      <!-- Results screen -->
+      <div class="sf-step" id="sf-step-result" hidden>
+        <div class="sf-result">
+          <div class="sf-result-check" aria-hidden="true">✓</div>
+          <h3 id="sf-result-heading">You're a size M!</h3>
+          <p>Applied to all products in your session.</p>
+          <button class="primary-button" id="sf-start-shopping" type="button">Start Shopping →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="product-modal" class="product-modal">
+    <button id="close-modal" class="icon-button subtle modal-close" type="button" aria-label="Close product details">Close</button>
+    <div id="modal-body" class="modal-body"></div>
+  </dialog>
+
+  <button
+    id="theme-switcher-toggle"
+    class="theme-switcher-toggle"
+    type="button"
+    aria-label="Personalize theme"
+    aria-expanded="false"
+    aria-controls="theme-panel"
+    title="Personalize theme"
+  >
+    <span class="theme-switcher-icon" aria-hidden="true">🎨</span>
+  </button>
+  <aside
+    id="theme-panel"
+    class="theme-panel"
+    aria-label="Theme color"
+    aria-hidden="true"
+  >
+    <div class="theme-panel-header">
+      <strong>Theme Color</strong>
+      <button id="theme-panel-close" class="theme-panel-close" type="button" aria-label="Close theme panel">&times;</button>
+    </div>
+    <div id="theme-swatches" class="theme-swatches" role="listbox" aria-label="Theme options"></div>
+    <p class="theme-panel-note">Resets on next visit</p>
+  </aside>
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">Top</button>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
+            <rect width="48" height="48" rx="14" fill="url(#ft-grad)"/>
+            <path d="M14 16 Q14 12 18 12 H26 Q32 12 32 18 Q32 22 28 23 Q34 24 34 30 Q34 36 28 36 H18 Q14 36 14 32 Z" fill="white" opacity="0.95"/>
+            <defs>
+              <linearGradient id="ft-grad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff7a59"/>
+                <stop offset="100%" stop-color="#19c6c1"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="footer-brand-name">Blyss</span>
+        </div>
+        <p class="micro-copy footer-tagline">Smart fashion recommendations, curated for you.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram" class="social-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter / X" class="social-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M4 20L20 4"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook" class="social-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-links-group">
+        <strong>Shop</strong>
+        <nav>
+          <a href="#collections-section">Collections</a>
+          <a href="#recommendations-section">Recommendations</a>
+          <a href="#catalog-section">All Products</a>
+        </nav>
+      </div>
+
+      <div class="footer-links-group">
+        <strong>Help</strong>
+        <nav>
+          <a href="#">FAQ</a>
+          <a href="#">Return Policy</a>
+          <a href="mailto:support@blyss.in">support@blyss.in</a>
+        </nav>
+      </div>
+
+      <div class="footer-links-group">
+        <strong>Company</strong>
+        <nav>
+          <a href="#">About Blyss</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </nav>
+      </div>
+
+      <div class="footer-newsletter">
+        <strong>Stay in the loop</strong>
+        <p class="micro-copy">Get new arrivals and exclusive deals.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('input').value=''; this.insertAdjacentHTML('afterend','<p class=micro-copy style=color:#ff7a59;margin-top:6px>Thanks for subscribing!</p>');">
+          <input type="email" placeholder="Your email address" required />
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="micro-copy">&copy; <script>document.write(new Date().getFullYear())</script> Blyss. All rights reserved.</p>
+      <div class="footer-bottom-actions">
+        <button id="footer-checkout" class="ghost-button compact" type="button">Proceed to Checkout</button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="catalog.js"></script>
+  <script src="script.js"></script>
+  <script src="cart.js"></script>
+  <script src="mood.js"></script>
+  <script src="theme.js"></script>
+  <script src="sizefinder.js"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</body>
+</html>

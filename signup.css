@@ -1,0 +1,700 @@
+/* ── Sign Up Page ─────────────────────────────────────────────────────────── */
+
+:root {
+  --su-brand: #e8633a;
+  --su-brand-deep: #c94e28;
+  --su-brand-light: #f08a62;
+  --su-brand-soft: rgba(232,99,58,0.12);
+  --su-brand-28: rgba(232,99,58,0.28);
+  --su-ink: #1b2430;
+  --su-muted: #6a6f7c;
+  --su-line: rgba(27,36,48,0.12);
+  --su-red: #d33d3d;
+  --su-red-soft: rgba(211,61,61,0.08);
+  --su-green: #1a7a4a;
+  --su-amber: #b87a00;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; height: 100%; }
+
+.signup-body {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background: #f5efe6;
+  min-height: 100vh;
+  color: var(--su-ink);
+}
+
+/* ── Flash overlay ── */
+.signup-flash {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.signup-flash.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ── In-page toast ── */
+.signup-toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  background: rgba(27,36,48,0.92);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 9998;
+}
+.signup-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Layout ── */
+.signup-layout {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  min-height: 100vh;
+  animation: su-layout-in 0.4s ease-out both;
+}
+
+@keyframes su-layout-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Left brand panel ── */
+.signup-brand-panel {
+  background: linear-gradient(135deg, #1b2430 0%, #2d2436 50%, #3a1e1a 100%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px 40px;
+  overflow: hidden;
+  animation: su-panel-left 0.4s ease-out both;
+}
+
+@keyframes su-panel-left {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.signup-brand-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin: auto 0;
+}
+
+.signup-logo-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.signup-wordmark {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+.signup-headline {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 2.4rem);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.signup-subtext {
+  margin: 0;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.6;
+  max-width: 34ch;
+}
+
+.signup-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.signup-features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255,255,255,0.88);
+  font-size: 0.95rem;
+}
+
+.signup-check {
+  color: var(--su-brand);
+  font-weight: 800;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* Decorative elements */
+.signup-brand-deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.07);
+}
+.deco-c1 { width: 280px; height: 280px; bottom: -80px; right: -80px; }
+.deco-c2 { width: 160px; height: 160px; bottom: 60px; right: 60px; background: rgba(255,255,255,0.04); }
+.deco-c3 { width: 100px; height: 100px; top: 40px; right: -20px; background: rgba(255,122,89,0.08); }
+
+.deco-lines {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 28px,
+    rgba(255,255,255,0.03) 28px,
+    rgba(255,255,255,0.03) 29px
+  );
+}
+
+.signup-trust {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 0.76rem;
+  color: rgba(255,255,255,0.4);
+}
+
+/* ── Right form panel ── */
+.signup-form-panel {
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 48px 40px;
+  overflow-y: auto;
+  animation: su-panel-right 0.4s ease-out both;
+}
+
+@keyframes su-panel-right {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.signup-back-link {
+  display: inline-block;
+  color: var(--su-muted);
+  text-decoration: none;
+  font-size: 0.86rem;
+  margin-bottom: 24px;
+  transition: color 0.15s ease;
+  align-self: flex-start;
+}
+.signup-back-link:hover { color: var(--su-ink); text-decoration: underline; }
+
+/* Mobile logo — hidden on desktop */
+.signup-mobile-logo { display: none; }
+
+.signup-form-wrap {
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.signup-form-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.signup-form-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--su-brand);
+  margin-bottom: 8px;
+}
+
+.signup-form-title {
+  margin: 0 0 6px;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--su-ink);
+}
+
+.signup-form-subtitle {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--su-muted);
+}
+
+/* ── Social buttons ── */
+.signup-social {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.signup-social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--su-line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--su-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+.signup-social-btn:hover {
+  border-color: rgba(27,36,48,0.3);
+  background: #fafafa;
+  transform: translateY(-1px);
+}
+
+/* ── Divider ── */
+.signup-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  color: var(--su-muted);
+  font-size: 0.78rem;
+}
+.signup-divider::before,
+.signup-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--su-line);
+}
+
+/* ── Error banner ── */
+.signup-error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--su-red-soft);
+  border: 1px solid rgba(211,61,61,0.2);
+  border-radius: 10px;
+  margin-bottom: 16px;
+  font-size: 0.86rem;
+  color: var(--su-red);
+}
+.signup-error-link {
+  color: var(--su-red);
+  font-weight: 700;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+/* ── Form ── */
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ── Field ── */
+.sf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: sf-field-in 0.35s ease both;
+}
+
+@keyframes sf-field-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.sf-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--su-ink);
+}
+
+.sf-optional {
+  font-weight: 400;
+  color: var(--su-muted);
+  letter-spacing: 0;
+}
+
+.sf-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sf-input {
+  width: 100%;
+  padding: 11px 38px 11px 14px;
+  border: 1.5px solid var(--su-line);
+  border-radius: 10px;
+  font-size: 0.92rem;
+  color: var(--su-ink);
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.sf-input::placeholder { color: rgba(106,111,124,0.55); }
+.sf-input:focus {
+  border-color: var(--su-brand);
+  box-shadow: 0 0 0 3px var(--su-brand-soft);
+}
+.sf-input.is-error { border-color: var(--su-red); box-shadow: 0 0 0 3px rgba(211,61,61,0.08); }
+.sf-input.is-valid { border-color: var(--su-green); }
+
+.sf-valid-icon {
+  position: absolute;
+  right: 12px;
+  color: var(--su-green);
+  font-size: 0.9rem;
+  font-weight: 800;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+.sf-input.is-valid ~ .sf-valid-icon { opacity: 1; }
+
+/* Tel input */
+.sf-input-tel {
+  border: 1.5px solid var(--su-line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.sf-input-tel:focus-within {
+  border-color: var(--su-brand);
+  box-shadow: 0 0 0 3px var(--su-brand-soft);
+}
+.sf-input-tel.is-error { border-color: var(--su-red); }
+.sf-input-tel.is-valid { border-color: var(--su-green); }
+
+.sf-tel-prefix {
+  padding: 0 10px 0 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--su-ink);
+  white-space: nowrap;
+  user-select: none;
+}
+.sf-tel-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--su-line);
+  flex-shrink: 0;
+}
+.sf-input-phone {
+  border: none;
+  border-radius: 0;
+  padding: 11px 38px 11px 10px;
+  box-shadow: none !important;
+  flex: 1;
+}
+.sf-input-phone:focus { border-color: transparent; box-shadow: none; }
+
+/* Eye button */
+.sf-eye-btn {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  color: var(--su-muted);
+  display: flex;
+  align-items: center;
+  transition: color 0.15s ease;
+}
+.sf-eye-btn:hover { color: var(--su-ink); }
+
+/* Error / warn / hint */
+.sf-error {
+  font-size: 0.78rem;
+  color: var(--su-red);
+  font-weight: 600;
+}
+.sf-warn {
+  font-size: 0.78rem;
+  color: var(--su-amber);
+  font-weight: 600;
+}
+.sf-hint {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--su-muted);
+}
+
+/* Shake animation */
+@keyframes sf-shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-4px); }
+  40%       { transform: translateX(4px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+.sf-field.shake { animation: sf-shake 0.4s ease; }
+
+/* ── Password strength ── */
+.pw-strength-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+.pw-seg {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--su-line);
+  transition: background-color 0.2s ease;
+}
+.pw-seg.weak    { background: var(--su-red); }
+.pw-seg.fair    { background: #d97706; }
+.pw-seg.good    { background: #2563eb; }
+.pw-seg.strong  { background: var(--su-green); }
+
+.pw-strength-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  min-width: 44px;
+  text-align: right;
+}
+.pw-strength-label.weak   { color: var(--su-red); }
+.pw-strength-label.fair   { color: #d97706; }
+.pw-strength-label.good   { color: #2563eb; }
+.pw-strength-label.strong { color: var(--su-green); }
+
+.pw-criteria {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pw-crit {
+  font-size: 0.76rem;
+  color: var(--su-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pw-crit.met { color: var(--su-green); }
+.crit-icon {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  width: 14px;
+  text-align: center;
+  transition: transform 0.15s ease;
+}
+.pw-crit.met .crit-icon { color: var(--su-green); }
+
+/* ── Gender pills ── */
+.sf-gender-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sf-gender-pill {
+  padding: 8px 16px;
+  border: 1.5px solid var(--su-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--su-ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.sf-gender-pill:hover { border-color: var(--su-brand-28); }
+.sf-gender-pill[aria-checked="true"] {
+  background: var(--su-brand-soft);
+  border-color: var(--su-brand);
+  color: var(--su-brand-deep);
+}
+
+/* ── DOB row ── */
+.sf-dob-row {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1.2fr;
+  gap: 8px;
+}
+.sf-select {
+  padding: 10px 12px;
+  border: 1.5px solid var(--su-line);
+  border-radius: 10px;
+  font-size: 0.88rem;
+  color: var(--su-ink);
+  background: #fff;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+.sf-select:focus { border-color: var(--su-brand); box-shadow: 0 0 0 3px var(--su-brand-soft); }
+
+/* ── Terms ── */
+.sf-terms-row { gap: 8px; }
+.sf-checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  color: var(--su-ink);
+  line-height: 1.5;
+}
+.sf-checkbox { position: absolute; opacity: 0; width: 0; height: 0; }
+.sf-checkbox-custom {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--su-line);
+  border-radius: 5px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  background: #fff;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  position: relative;
+}
+.sf-checkbox:checked + .sf-checkbox-custom {
+  background: var(--su-brand);
+  border-color: var(--su-brand);
+}
+.sf-checkbox:checked + .sf-checkbox-custom::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+.sf-terms-link {
+  color: var(--su-brand-deep);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ── Submit button ── */
+.signup-submit-btn {
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--su-brand), var(--su-brand-light));
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+  box-shadow: 0 8px 20px rgba(232,99,58,0.3);
+  margin-top: 4px;
+}
+.signup-submit-btn:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(232,99,58,0.38);
+}
+.signup-submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.signup-submit-btn.success {
+  background: linear-gradient(135deg, #1a7a4a, #22a060);
+  box-shadow: 0 8px 20px rgba(26,122,74,0.3);
+}
+
+.submit-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255,255,255,0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: su-spin 0.7s linear infinite;
+}
+@keyframes su-spin { to { transform: rotate(360deg); } }
+
+/* ── Sign in link ── */
+.signup-signin-link {
+  text-align: center;
+  margin: 20px 0 0;
+  font-size: 0.86rem;
+  color: var(--su-muted);
+}
+.signup-signin-cta {
+  color: var(--su-brand);
+  font-weight: 700;
+  text-decoration: none;
+}
+.signup-signin-cta:hover { text-decoration: underline; }
+
+/* ── Mobile ── */
+@media (max-width: 900px) {
+  .signup-layout { grid-template-columns: 1fr; }
+  .signup-brand-panel { display: none; }
+  .signup-form-panel { padding: 24px 20px 40px; }
+  .signup-mobile-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+  .signup-mobile-wordmark {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--su-brand);
+  }
+  .signup-mobile-tagline {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--su-muted);
+  }
+  .signup-back-link { margin-bottom: 16px; }
+  .sf-gender-pills { display: grid; grid-template-columns: 1fr 1fr; }
+  .signup-submit-btn { height: 56px; }
+}

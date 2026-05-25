@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join Blyss — Create Your Account</title>
+  <link rel="stylesheet" href="signup.css" />
+</head>
+<body class="signup-body">
+
+  <!-- Full-page flash overlay for success transition -->
+  <div id="signup-flash" class="signup-flash"></div>
+
+  <!-- Toast for in-page notifications -->
+  <div id="signup-toast" class="signup-toast" aria-live="polite"></div>
+
+  <div class="signup-layout">
+
+    <!-- LEFT PANEL -->
+    <aside class="signup-brand-panel" aria-hidden="true">
+      <div class="signup-brand-content">
+        <div class="signup-logo-lockup">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="48" height="48">
+            <rect width="48" height="48" rx="14" fill="url(#su-grad)"/>
+            <path d="M14 16 Q14 12 18 12 H26 Q32 12 32 18 Q32 22 28 23 Q34 24 34 30 Q34 36 28 36 H18 Q14 36 14 32 Z" fill="white" opacity="0.95"/>
+            <path d="M20 12 L28 36" stroke="#ff7a59" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+            <defs>
+              <linearGradient id="su-grad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff7a59"/>
+                <stop offset="100%" stop-color="#19c6c1"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="signup-wordmark">Blyss</span>
+        </div>
+        <h1 class="signup-headline">Style that knows you.</h1>
+        <p class="signup-subtext">Personalized picks, mood-based shopping, and outfits built for you — all in one place.</p>
+        <ul class="signup-features" role="list">
+          <li><span class="signup-check" aria-hidden="true">✓</span> AI-powered style recommendations</li>
+          <li><span class="signup-check" aria-hidden="true">✓</span> Mood-based shopping experience</li>
+          <li><span class="signup-check" aria-hidden="true">✓</span> Smart size finder &amp; outfit builder</li>
+        </ul>
+      </div>
+      <div class="signup-brand-deco" aria-hidden="true">
+        <div class="deco-circle deco-c1"></div>
+        <div class="deco-circle deco-c2"></div>
+        <div class="deco-circle deco-c3"></div>
+        <div class="deco-lines"></div>
+      </div>
+      <p class="signup-trust">Trusted by 50,000+ shoppers across India.</p>
+    </aside>
+
+    <!-- RIGHT PANEL -->
+    <main class="signup-form-panel">
+      <a href="index.html" class="signup-back-link" aria-label="Back to Blyss homepage">← Back to Home</a>
+
+      <!-- Mobile logo (hidden on desktop) -->
+      <div class="signup-mobile-logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="40" height="40">
+          <rect width="48" height="48" rx="14" fill="url(#su-mob-grad)"/>
+          <path d="M14 16 Q14 12 18 12 H26 Q32 12 32 18 Q32 22 28 23 Q34 24 34 30 Q34 36 28 36 H18 Q14 36 14 32 Z" fill="white" opacity="0.95"/>
+          <defs>
+            <linearGradient id="su-mob-grad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff7a59"/>
+              <stop offset="100%" stop-color="#19c6c1"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="signup-mobile-wordmark">Blyss</span>
+        <p class="signup-mobile-tagline">Style that knows you.</p>
+      </div>
+
+      <div class="signup-form-wrap">
+        <div class="signup-form-header">
+          <span class="signup-form-eyebrow">CREATE ACCOUNT</span>
+          <h2 class="signup-form-title">Join Blyss</h2>
+          <p class="signup-form-subtitle">Set up your account in under a minute.</p>
+        </div>
+
+        <!-- Social sign up -->
+        <div class="signup-social">
+          <button type="button" class="signup-social-btn" id="btn-google" aria-label="Continue with Google">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Continue with Google
+          </button>
+          <button type="button" class="signup-social-btn" id="btn-apple" aria-label="Continue with Apple">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            Continue with Apple
+          </button>
+        </div>
+
+        <div class="signup-divider" role="separator">
+          <span>or sign up with email</span>
+        </div>
+
+        <!-- Error banner -->
+        <div id="signup-error-banner" class="signup-error-banner" hidden role="alert">
+          <span id="signup-error-text">An account with this email already exists.</span>
+          <a href="index.html" class="signup-error-link">Sign in instead →</a>
+        </div>
+
+        <form id="signup-form" class="signup-form" novalidate autocomplete="off">
+
+          <!-- Full Name -->
+          <div class="sf-field" id="field-name">
+            <label class="sf-label" for="inp-name">FULL NAME</label>
+            <div class="sf-input-wrap">
+              <input class="sf-input" id="inp-name" type="text" placeholder="e.g. Priya Sharma" autocomplete="name" aria-required="true" aria-describedby="err-name" />
+              <span class="sf-valid-icon" aria-hidden="true">✓</span>
+            </div>
+            <span class="sf-error" id="err-name" role="alert" hidden>Please enter your full name.</span>
+          </div>
+
+          <!-- Email -->
+          <div class="sf-field" id="field-email">
+            <label class="sf-label" for="inp-email">EMAIL ADDRESS</label>
+            <div class="sf-input-wrap">
+              <input class="sf-input" id="inp-email" type="email" placeholder="you@example.com" autocomplete="email" aria-required="true" aria-describedby="err-email warn-email" />
+              <span class="sf-valid-icon" aria-hidden="true">✓</span>
+            </div>
+            <span class="sf-error" id="err-email" role="alert" hidden>Please enter a valid email address.</span>
+            <span class="sf-warn" id="warn-email" hidden>We recommend using a personal email for order updates.</span>
+          </div>
+
+          <!-- Mobile -->
+          <div class="sf-field" id="field-mobile">
+            <label class="sf-label" for="inp-mobile">MOBILE NUMBER</label>
+            <div class="sf-input-wrap sf-input-tel">
+              <span class="sf-tel-prefix" aria-hidden="true">+91</span>
+              <div class="sf-tel-divider" aria-hidden="true"></div>
+              <input class="sf-input sf-input-phone" id="inp-mobile" type="tel" placeholder="98765 43210" autocomplete="tel" aria-required="true" aria-describedby="err-mobile" maxlength="11" inputmode="numeric" />
+              <span class="sf-valid-icon" aria-hidden="true">✓</span>
+            </div>
+            <span class="sf-error" id="err-mobile" role="alert" hidden>Please enter a valid 10-digit Indian mobile number.</span>
+          </div>
+
+          <!-- Password -->
+          <div class="sf-field" id="field-password">
+            <label class="sf-label" for="inp-password">PASSWORD</label>
+            <div class="sf-input-wrap">
+              <input class="sf-input" id="inp-password" type="password" placeholder="Create a strong password" autocomplete="new-password" aria-required="true" aria-describedby="err-password pw-strength-label" />
+              <button type="button" class="sf-eye-btn" id="eye-password" aria-label="Show password" tabindex="0">
+                <svg class="eye-icon eye-show" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-icon eye-hide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </div>
+            <!-- Strength meter -->
+            <div class="pw-strength-bar" aria-hidden="true">
+              <div class="pw-seg" id="pw-seg-1"></div>
+              <div class="pw-seg" id="pw-seg-2"></div>
+              <div class="pw-seg" id="pw-seg-3"></div>
+              <div class="pw-seg" id="pw-seg-4"></div>
+              <span class="pw-strength-label" id="pw-strength-label" aria-live="polite"></span>
+            </div>
+            <ul class="pw-criteria" aria-label="Password requirements" role="list">
+              <li class="pw-crit" id="crit-len" aria-live="polite"><span class="crit-icon">✗</span> At least 8 characters</li>
+              <li class="pw-crit" id="crit-upper" aria-live="polite"><span class="crit-icon">✗</span> One uppercase letter</li>
+              <li class="pw-crit" id="crit-num" aria-live="polite"><span class="crit-icon">✗</span> One number</li>
+              <li class="pw-crit" id="crit-special" aria-live="polite"><span class="crit-icon">✗</span> One special character</li>
+            </ul>
+            <span class="sf-error" id="err-password" role="alert" hidden>Password must be at least 8 characters with uppercase, number, and special character.</span>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="sf-field" id="field-confirm">
+            <label class="sf-label" for="inp-confirm">CONFIRM PASSWORD</label>
+            <div class="sf-input-wrap">
+              <input class="sf-input" id="inp-confirm" type="password" placeholder="Re-enter your password" autocomplete="new-password" aria-required="true" aria-describedby="err-confirm" />
+              <button type="button" class="sf-eye-btn" id="eye-confirm" aria-label="Show password" tabindex="0">
+                <svg class="eye-icon eye-show" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-icon eye-hide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+              <span class="sf-valid-icon" aria-hidden="true">✓</span>
+            </div>
+            <span class="sf-error" id="err-confirm" role="alert" hidden>Passwords do not match.</span>
+          </div>
+
+          <!-- Gender (optional) -->
+          <div class="sf-field" id="field-gender">
+            <label class="sf-label" id="gender-label">GENDER <span class="sf-optional">(OPTIONAL)</span></label>
+            <div class="sf-gender-pills" role="radiogroup" aria-labelledby="gender-label">
+              <button type="button" class="sf-gender-pill" role="radio" aria-checked="false" data-gender="Women">Women</button>
+              <button type="button" class="sf-gender-pill" role="radio" aria-checked="false" data-gender="Men">Men</button>
+              <button type="button" class="sf-gender-pill" role="radio" aria-checked="false" data-gender="Non-binary">Non-binary</button>
+              <button type="button" class="sf-gender-pill" role="radio" aria-checked="false" data-gender="Prefer not to say">Prefer not to say</button>
+            </div>
+            <p class="sf-hint">Helps us personalize recommendations for you.</p>
+          </div>
+
+          <!-- Date of Birth (optional) -->
+          <div class="sf-field" id="field-dob">
+            <label class="sf-label" id="dob-label">DATE OF BIRTH <span class="sf-optional">(OPTIONAL)</span></label>
+            <div class="sf-dob-row" role="group" aria-labelledby="dob-label">
+              <select class="sf-select" id="dob-day" aria-label="Day">
+                <option value="">Day</option>
+              </select>
+              <select class="sf-select" id="dob-month" aria-label="Month">
+                <option value="">Month</option>
+                <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+                <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+                <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+                <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+              </select>
+              <select class="sf-select" id="dob-year" aria-label="Year">
+                <option value="">Year</option>
+              </select>
+            </div>
+            <span class="sf-error" id="err-dob" role="alert" hidden>Please enter a valid date of birth.</span>
+            <p class="sf-hint">Used only for birthday offers. Never shared.</p>
+          </div>
+
+          <!-- Terms checkbox -->
+          <div class="sf-field sf-terms-row" id="field-terms">
+            <label class="sf-checkbox-label" for="inp-terms">
+              <input type="checkbox" id="inp-terms" class="sf-checkbox" aria-required="true" />
+              <span class="sf-checkbox-custom" aria-hidden="true"></span>
+              <span>I agree to Blyss's <a href="#" target="_blank" rel="noopener" class="sf-terms-link">Terms of Service</a> and <a href="#" target="_blank" rel="noopener" class="sf-terms-link">Privacy Policy</a>, and confirm I am at least 13 years old.</span>
+            </label>
+            <span class="sf-error" id="err-terms" role="alert" hidden>You must agree to the terms to continue.</span>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" id="signup-submit" class="signup-submit-btn" disabled aria-disabled="true">
+            <span id="submit-text">Create My Account →</span>
+            <span id="submit-spinner" class="submit-spinner" hidden aria-hidden="true"></span>
+          </button>
+
+        </form>
+
+        <p class="signup-signin-link">Already have an account? <a href="index.html" class="signup-signin-cta">Sign in →</a></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="signup.js"></script>
+</body>
+</html>
